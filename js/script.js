@@ -534,3 +534,103 @@ copyButtons.forEach((button) => {
 
   setLanguage(savedLanguage);
 })();
+
+/* ========================================= */
+/* نسخ عناوين Gmail الخاصة بالفروع */
+/* ========================================= */
+
+document.addEventListener("click", async function (event) {
+
+  const button = event.target.closest("[data-copy-email]");
+
+  // التأكد أن الضغط كان على زر Gmail
+  if (!button) return;
+
+  const email = button.dataset.copyEmail;
+
+  if (!email) return;
+
+  // نسخ البريد بالطريقة الأساسية
+  async function copyEmail(text) {
+
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (error) {
+      // الانتقال للطريقة الاحتياطية
+    }
+
+    // الطريقة الاحتياطية للمتصفحات القديمة
+    const textarea = document.createElement("textarea");
+
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    textarea.style.pointerEvents = "none";
+    textarea.style.left = "0";
+    textarea.style.top = "0";
+
+    document.body.appendChild(textarea);
+
+    textarea.select();
+    textarea.setSelectionRange(0, text.length);
+
+    let success = false;
+
+    try {
+      success = document.execCommand("copy");
+    } catch (error) {
+      success = false;
+    }
+
+    textarea.remove();
+
+    return success;
+  }
+
+  const success = await copyEmail(email);
+
+  // إظهار نتيجة النسخ
+  const toast = document.getElementById("copy-toast");
+
+  if (success) {
+
+    button.classList.add("copied");
+
+    if (toast) {
+      toast.textContent = "تم نسخ البريد الإلكتروني بنجاح";
+      toast.classList.add("show");
+
+      clearTimeout(window.gmailToastTimer);
+
+      window.gmailToastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2200);
+    }
+
+    clearTimeout(button.gmailTimer);
+
+    button.gmailTimer = setTimeout(() => {
+      button.classList.remove("copied");
+    }, 1500);
+
+  } else {
+
+    if (toast) {
+      toast.textContent = "تعذر النسخ، حاول مرة أخرى";
+      toast.classList.add("show");
+
+      clearTimeout(window.gmailToastTimer);
+
+      window.gmailToastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2500);
+    }
+
+  }
+
+});
