@@ -821,3 +821,46 @@ a:focus-visible {
 .gmail:hover .gmail-logo {
   transform: scale(1.12);
 }
+
+/* ========================================= */
+/* زر Gmail - نسخ البريد الإلكتروني فقط */
+/* ========================================= */
+
+.gmail {
+  background: #F5F7FA;
+  border: 1px solid #E1E5EB;
+  color: #EA4335;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.gmail-logo {
+  display: block;
+  width: 25px;
+  height: 20px;
+  overflow: visible;
+  transition: var(--transition);
+}
+
+.gmail:hover {
+  background: #FFFFFF;
+  border-color: #DADCE0;
+  box-shadow: 0 9px 19px rgba(60,64,67,.18);
+}
+
+.gmail:hover .gmail-logo {
+  transform: scale(1.12);
+}
+
+.gmail:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.gmail.copied {
+  background: #20C96B;
+  border-color: #20C96B;
+}
